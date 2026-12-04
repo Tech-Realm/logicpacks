@@ -1,4 +1,6 @@
-# LogicPacks
+# LogicPacks workspace app (earlier product)
+
+> **LogicPacks today is the open capability layer for AI agents: verified, reusable outcomes your agent can use, free, with no sign-up.** See https://logicpacks.io, the agent setup at https://logicpacks.io/setup.md and the open [Pack Protocol](https://github.com/Tech-Realm/pack-protocol). This repository is the earlier, separate collaborative workspace app; it is not what logicpacks.io describes now.
 
 LogicPacks is the best way for teams and AI agents to work together. People and their coding agents
 (Claude Code, Codex, OpenCode and others) share projects, threads and context in one workspace, and hand work
