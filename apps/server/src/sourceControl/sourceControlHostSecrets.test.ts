@@ -10,7 +10,7 @@ import {
 } from "./sourceControlHostSecrets.ts";
 
 const source = (reference: string) => ({
-  provider: SecretProviderId.make("homelab"),
+  provider: SecretProviderId.make("selfhost"),
   reference,
 });
 

@@ -129,12 +129,12 @@ describe("jailAllows", () => {
  */
 describe("a Windows host", () => {
   const win = NodePath.win32;
-  const winRoot = "C:\\Users\\WIN11-HOMELAB\\.logicpacks\\members\\0123456789abcdef";
-  const project = "C:\\Users\\WIN11-HOMELAB\\Projects\\lp-demo";
+  const winRoot = "C:\\Users\\WIN11-DEV\\.logicpacks\\members\\0123456789abcdef";
+  const project = "C:\\Users\\WIN11-DEV\\Projects\\lp-demo";
   const winJail = makeMemberJail({
     memberRoot: winRoot,
     projectRoots: [project],
-    worktreesDir: "C:\\Users\\WIN11-HOMELAB\\.logicpacks\\worktrees",
+    worktreesDir: "C:\\Users\\WIN11-DEV\\.logicpacks\\worktrees",
     api: win,
   });
   const violation = (payload: unknown) => firstJailViolation(winJail, payload);
@@ -147,21 +147,21 @@ describe("a Windows host", () => {
   });
 
   it("accepts forward slashes, any drive-letter case and the extended prefix", () => {
-    expect(violation({ cwd: "C:/Users/WIN11-HOMELAB/Projects/lp-demo/src" })).toBeNull();
-    expect(violation({ cwd: "c:\\users\\win11-homelab\\projects\\LP-DEMO" })).toBeNull();
+    expect(violation({ cwd: "C:/Users/WIN11-DEV/Projects/lp-demo/src" })).toBeNull();
+    expect(violation({ cwd: "c:\\users\\win11-dev\\projects\\LP-DEMO" })).toBeNull();
     expect(violation({ cwd: `\\\\?\\${project}` })).toBeNull();
     expect(violation({ cwd: `${project}\\` })).toBeNull();
   });
 
   it("still keeps them out of everything else", () => {
-    expect(violation({ cwd: "C:\\Users\\WIN11-HOMELAB" })).not.toBeNull();
+    expect(violation({ cwd: "C:\\Users\\WIN11-DEV" })).not.toBeNull();
     expect(violation({ cwd: "C:\\Windows\\System32" })).not.toBeNull();
-    expect(violation({ cwd: "D:\\Users\\WIN11-HOMELAB\\Projects\\lp-demo" })).not.toBeNull();
+    expect(violation({ cwd: "D:\\Users\\WIN11-DEV\\Projects\\lp-demo" })).not.toBeNull();
     expect(violation({ cwd: `${project}-secret` })).not.toBeNull();
     expect(violation({ cwd: `${project}\\..\\other` })).not.toBeNull();
     expect(violation({ cwd: "\\\\server\\share\\lp-demo" })).not.toBeNull();
     expect(violation({ cwd: "\\\\?\\UNC\\server\\share" })).not.toBeNull();
-    expect(violation({ cwd: "\\Users\\WIN11-HOMELAB\\Projects\\lp-demo" })).not.toBeNull();
+    expect(violation({ cwd: "\\Users\\WIN11-DEV\\Projects\\lp-demo" })).not.toBeNull();
     expect(violation({ cwd: "C:lp-demo" })).not.toBeNull();
   });
 
